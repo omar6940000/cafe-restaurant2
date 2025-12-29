@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cuisine Rouge - Fine Dining Restaurant</title>
+  <link href="https://cdn.jsdelivr.net/npm/vuetify@3.4.0/dist/vuetify.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.3.67/css/materialdesignicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@3.4.0/dist/vuetify.min.js"></script>
+  <style>
+    :root {
+      --primary-color: #D32F2F;
+      --primary-dark: #B71C1C;
+      --secondary-color: #FF6F00;
+      --dark-bg: #1a1a1a;
+      --darker-bg: #0d0d0d;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+    
+    .section-subtitle {
+      color: #888;
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%),
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      z-index: 2;
+      padding: 2rem;
+    }
+    
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+    
+    .hero-buttons {
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* About Section */
+    .about-section {
+      padding: 100px 0;
+      background: #fff;
+    }
+    
+    .about-image {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    
+    .stat-card {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Menu Section */
+    .menu-section {
+      padding: 100px 0;
+      background: var(--dark-bg);
+      color: white;
+    }
+    
+    .menu-card {
+      background: #242424;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(211, 47, 47, 0.3);
+    }
+    
+    .menu-card-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .menu-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .menu-card:hover .menu-card-image img {
+      transform: scale(1.1);
+    }
+    
+    .menu-card-content {
+      padding: 1.5rem;
+    }
+    
+    .menu-card-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .menu-card-description {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    
+    .menu-card-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    /* Offers Section */
+    .offers-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+    }
+    
+    .offer-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .countdown-item {
+      display: inline-block;
+      margin: 0 10px;
+      text-align: center;
+    }
+    
+    .countdown-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: rgba(0,0,0,0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      min-width: 70px;
+      display: inline-block;
+    }
+    
+    .countdown-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+    
+    /* Why Choose Us */
+    .why-section {
+      padding: 100px 0;
+      background: #fff;
+    }
+    
+    .why-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-radius: 20px;
+      background: #f8f8f8;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+    
+    .why-card:hover {
+      background: var(--dark-bg);
+      color: white;
+      transform: translateY(-10px);
+    }
+    
+    .why-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      color: white;
+    }
+    
+    /* Gallery Section */
+    .gallery-section {
+      padding: 100px 0;
+      background: var(--darker-bg);
+      color: white;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(211, 47, 47, 0.8), rgba(255, 111, 0, 0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Testimonials */
+    .testimonials-section {
+      padding: 100px 0;
+      background: #f5f5f5;
+    }
+    
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    
+    .testimonial-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-color);
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      padding: 100px 0;
+      background: var(--dark-bg);
+      color: white;
+    }
+    
+    .contact-form {
+      background: #242424;
+      padding: 2.5rem;
+      border-radius: 20px;
+    }
+    
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 400px;
+    }
+    
+    /* Footer */
+    .footer-section {
+      padding: 60px 0 30px;
+      background: var(--darker-bg);
+      color: white;
+    }
+    
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #333;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      transition: all 0.3s ease;
+      color: white;
+      text-decoration: none;
+    }
+    
+    .social-icon:hover {
+      background: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    /* Transitions */
+    .fade-enter-active,
+    .fade-leave-active {
+      transition: opacity 0.5s ease;
+    }
+    
+    .fade-enter-from,
+    .fade-leave-to {
+      opacity: 0;
+    }
+    
+    .slide-fade-enter-active {
+      transition: all 0.4s ease-out;
+    }
+    
+    .slide-fade-leave-active {
+      transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+    }
+    
+    .slide-fade-enter-from,
+    .slide-fade-leave-to {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    
+    .list-enter-active,
+    .list-leave-active {
+      transition: all 0.5s ease;
+    }
+    
+    .list-enter-from,
+    .list-leave-to {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 5px;
+    }
+    
+    /* Loading Animation */
+    .loading-skeleton {
+      background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <v-app>
+      <!-- Navbar Component -->
+      <navbar-component
+        :active-section="activeSection"
+        :drawer="drawer"
+        @toggle-drawer="drawer = !drawer"
+        @scroll-to="scrollToSection"
+      ></navbar-component>
+
+      <v-main>
+        <!-- Hero Component -->
+        <hero-component @scroll-to="scrollToSection"></hero-component>
+
+        <!-- About Component -->
+        <about-component></about-component>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
+          <v-container>
+            <div class="text-center mb-12">
+              <h2 class="section-title">Our Menu</h2>
+              <p class="section-subtitle">Explore our culinary masterpieces</p>
+            </div>
+
+            <!-- Menu Filters Component -->
+            <menu-filters-component
+              :categories="categories"
+              :selected-category="selectedCategory"
+              :search-query="searchQuery"
+              @update:category="selectedCategory = $event"
+              @update:search="searchQuery = $event"
+            ></menu-filters-component>
+
+            <!-- Menu Cards Grid -->
+            <v-row>
+              <transition-group name="list">
+                <v-col
+                  v-for="item in filteredMenuItems"
+                  :key="item.id"
+                  cols="12"
+                  sm="6"
+                  md="4"
+                  lg="3"
+                >
+                  <menu-card-component
+                    :item="item"
+                    @add-to-order="addToOrder"
+                  ></menu-card-component>
+                </v-col>
+              </transition-group>
+            </v-row>
+
+            <!-- Empty State -->
+            <transition name="fade">
+              <div v-if="filteredMenuItems.length === 0" class="text-center py-16">
+                <v-icon size="80" color="grey">mdi-food-off</v-icon>
+                <h3 class="mt-4">No items found</h3>
+                <p class="text-grey">Try adjusting your search or filter</p>
+                <v-btn
+                  color="primary"
+                  class="mt-4"
+                  @click="resetFilters"
+                >
+                  Reset Filters
+                </v-btn>
+              </div>
+            </transition>
+          </v-container>
+        </section>
+
+        <!-- Offers Component -->
+        <offers-component></offers-component>
+
+        <!-- Why Choose Us Component -->
+        <why-choose-component></why-choose-component>
+
+        <!-- Gallery Component -->
+        <gallery-component></gallery-component>
+
+        <!-- Testimonials Component -->
+        <testimonials-component></testimonials-component>
+
+        <!-- Contact Component -->
+        <contact-component></contact-component>
+
+        <!-- Footer Component -->
+        <footer-component @scroll-to="scrollToSection"></footer-component>
+      </v-main>
+
+      <!-- Order Snackbar -->
+      <v-snackbar
+        v-model="orderSnackbar"
+        :timeout="3000"
+        color="success"
+        location="top"
+      >
+        <v-icon class="mr-2">mdi-check-circle</v-icon>
+        {{ orderMessage }}
+      </v-snackbar>
+    </v-app>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted, onUnmounted } = Vue;
+    const { createVuetify } = Vuetify;
+
+    // Vuetify theme configuration
+    const vuetify = createVuetify({
+      theme: {
+        defaultTheme: 'customTheme',
+        themes: {
+          customTheme: {
+            dark: false,
+            colors: {
+              primary: '#D32F2F',
+              secondary: '#FF6F00',
+              accent: '#FF5722',
+              error: '#F44336',
+              warning: '#FF9800',
+              info: '#2196F3',
+              success: '#4CAF50',
+            },
+          },
+        },
+      },
+    });
+
+    // Navbar Component
+    const NavbarComponent = {
+      props: ['activeSection', 'drawer'],
+      emits: ['toggleDrawer', 'scrollTo'],
+      template: `
+        <div>
+          <v-app-bar
+            :elevation="scrolled ? 4 : 0"
+            :color="scrolled ? 'white' : 'transparent'"
+            :class="{ 'navbar-scrolled': scrolled }"
+            fixed
+          >
+            <v-container class="d-flex align-center">
+              <div class="d-flex align-items-center">
+                <v-icon color="primary" size="32" class="mr-2">mdi-silverware-fork-knife</v-icon>
+                <span class="text-h5 font-weight-bold" :class="scrolled ? 'text-primary' : 'text-white'" style="font-family: 'Playfair Display', serif;">
+                  La Cuisine Rouge
+                </span>
+              </div>
+
+              <v-spacer></v-spacer>
+
+              <div class="d-none d-md-flex align-center">
+                <v-btn
+                  v-for="link in navLinks"
+                  :key="link.id"
+                  variant="text"
+                  :color="activeSection === link.id ? 'primary' : (scrolled ? 'grey-darken-3' : 'white')"
+                  class="mx-1"
+                  @click="$emit('scrollTo', link.id)"
+                >
+                  {{ link.label }}
+                </v-btn>
+                <v-btn
+                  color="primary"
+                  variant="elevated"
+                  class="ml-4"
+                  rounded
+                >
+                  <v-icon left>mdi-cart</v-icon>
+                  Order Now
+                </v-btn>
+              </div>
+
+              <v-btn
+                class="d-md-none"
+                icon
+                :color="scrolled ? 'grey-darken-3' : 'white'"
+                @click="$emit('toggleDrawer')"
+              >
+                <v-icon>mdi-menu</v-icon>
+              </v-btn>
+            </v-container>
+          </v-app-bar>
+
+          <v-navigation-drawer
+            :model-value="drawer"
+            @update:model-value="$emit('toggleDrawer')"
+            temporary
+            location="right"
+          >
+            <v-list>
+              <v-list-item
+                v-for="link in navLinks"
+                :key="link.id"
+                :active="activeSection === link.id"
+                @click="$emit('scrollTo', link.id); $emit('toggleDrawer')"
+              >
+                <template v-slot:prepend>
+                  <v-icon>{{ link.icon }}</v-icon>
+                </template>
+                <v-list-item-title>{{ link.label }}</v-list-item-title>
+              </v-list-item>
+            </v-list>
+            <template v-slot:append>
+              <div class="pa-4">
+                <v-btn color="primary" block>
+                  <v-icon left>mdi-cart</v-icon>
+                  Order Now
+                </v-btn>
+              </div>
+            </template>
+          </v-navigation-drawer>
+        </div>
+      `,
+      setup() {
+        const scrolled = ref(false);
+        const navLinks = [
+          { id: 'home', label: 'Home', icon: 'mdi-home' },
+          { id: 'about', label: 'About', icon: 'mdi-information' },
+          { id: 'menu', label: 'Menu', icon: 'mdi-food' },
+          { id: 'gallery', label: 'Gallery', icon: 'mdi-image-multiple' },
+          { id: 'contact', label: 'Contact', icon: 'mdi-phone' },
+        ];
+
+        const handleScroll = () => {
+          scrolled.value = window.scrollY > 50;
+        };
+
+        onMounted(() => {
+          window.addEventListener('scroll', handleScroll);
+        });
+
+        onUnmounted(() => {
+          window.removeEventListener('scroll', handleScroll);
+        });
+
+        return { scrolled, navLinks };
+      }
+    };
+
+    // Hero Component
+    const HeroComponent = {
+      emits: ['scrollTo'],
+      template: `
+        <section id="home" class="hero-section">
+          <div class="hero-content">
+            <h1 class="hero-title">La Cuisine Rouge</h1>
+            <p class="hero-subtitle">Experience the Art of Fine Dining</p>
+            <div class="hero-buttons">
+              <v-btn
+                size="x-large"
+                color="primary"
+                class="mr-4 mb-2"
+                rounded
+                @click="$emit('scrollTo', 'menu')"
+              >
+                <v-icon left>mdi-silverware</v-icon>
+                View Menu
+              </v-btn>
+              <v-btn
+                size="x-large"
+                variant="outlined"
+                color="white"
+                class="mb-2"
+                rounded
+              >
+                <v-icon left>mdi-calendar</v-icon>
+                Book a Table
+              </v-btn>
+            </div>
+          </div>
+          <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite;">
+            <v-icon color="white" size="40" @click="$emit('scrollTo', 'about')" style="cursor: pointer;">
+              mdi-chevron-double-down
+            </v-icon>
+          </div>
+        </section>
+      `
+    };
+
+    // About Component
+    const AboutComponent = {
+      template: `
+        <section id="about" class="about-section">
+          <v-container>
+            <v-row align="center">
+              <v-col cols="12" md="6">
+                <div class="about-image">
+                  <v-img
+                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+                    height="500"
+                    cover
+                    lazy-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3C/svg%3E"
+                  >
+                    <template v-slot:placeholder>
+                      <div class="d-flex align-center justify-center fill-height">
+                        <v-progress-circular indeterminate color="primary"></v-progress-circular>
+                      </div>
+                    </template>
+                  </v-img>
+                </div>
+              </v-col>
+              <v-col cols="12" md="6">
+                <h2 class="section-title mb-6">Our Story</h2>
+                <p class="text-body-1 mb-4" style="line-height: 1.8; color: #666;">
+                  Welcome to La Cuisine Rouge, where culinary artistry meets timeless elegance. 
+                  Established in 1998, our restaurant has been serving exceptional dishes crafted 
+                  with passion and precision for over two decades.
+                </p>
+                <p class="text-body-1 mb-6" style="line-height: 1.8; color: #666;">
+                  Our award-winning chefs combine traditional techniques with innovative flavors, 
+                  using only the finest locally-sourced ingredients. Every dish tells a story, 
+                  every meal creates a memory.
+                </p>
+                
+                <v-row class="mt-8">
+                  <v-col cols="4" v-for="stat in stats" :key="stat.label">
+                    <div class="stat-card">
+                      <div class="stat-number">{{ animatedStats[stat.key] }}+</div>
+                      <div class="text-caption">{{ stat.label }}</div>
+                    </div>
+                  </v-col>
+                </v-row>
+              </v-col>
+            </v-row>
+          </v-container>
+        </section>
+      `,
+      setup() {
+        const stats = [
+          { key: 'years', label: 'Years', target: 25 },
+          { key: 'dishes', label: 'Dishes', target: 150 },
+          { key: 'customers', label: 'Customers', target: 50000 },
+        ];
+
+        const animatedStats = ref({
+          years: 0,
+          dishes: 0,
+          customers: 0
+        });
+
+        const animateCounters = () => {
+          stats.forEach(stat => {
+            const duration = 2000;
+            const steps = 60;
+            const increment = stat.target / steps;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= stat.target) {
+                animatedStats.value[stat.key] = stat.key === 'customers' ? '50K' : stat.target;
+                clearInterval(timer);
+              } else {
+                animatedStats.value[stat.key] = Math.floor(current);
+              }
+            }, duration / steps);
+          });
+        };
+
+        onMounted(() => {
+          const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+              animateCounters();
+              observer.disconnect();
+            }
+          }, { threshold: 0.5 });
+
+          setTimeout(() => {
+            const aboutSection = document.getElementById('about');
+            if (aboutSection) observer.observe(aboutSection);
+          }, 100);
+        });
+
+        return { stats, animatedStats };
+      }
+    };
+
+    // Menu Filters Component
+    const MenuFiltersComponent = {
+      props: ['categories', 'selectedCategory', 'searchQuery'],
+      emits: ['update:category', 'update:search'],
+      template: `
+        <div class="mb-8">
+          <v-row align="center" justify="center" class="mb-6">
+            <v-col cols="12" md="8">
+              <v-text-field
+                :model-value="searchQuery"
+                @update:model-value="$emit('update:search', $event)"
+                prepend-inner-icon="mdi-magnify"
+                label="Search dishes..."
+                variant="outlined"
+                density="comfortable"
+                clearable
+                hide-details
+                bg-color="rgba(255,255,255,0.1)"
+                class="search-field"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          
+          <div class="d-flex flex-wrap justify-center ga-2">
+            <v-chip
+              v-for="category in categories"
+              :key="category"
+              :color="selectedCategory === category ? 'primary' : 'grey'"
+              :variant="selectedCategory === category ? 'elevated' : 'tonal'"
+              size="large"
+              class="ma-1 px-6"
+              @click="$emit('update:category', category)"
+            >
+              {{ category }}
+            </v-chip>
+          </div>
+        </div>
+      `
+    };
+
+    // Menu Card Component
+    const MenuCardComponent = {
+      props: ['item'],
+      emits: ['addToOrder'],
+      template: `
+        <div class="menu-card">
+          <div class="menu-card-image">
+            <v-img
+              :src="item.image"
+              :alt="item.name"
+              height="200"
+              cover
+              lazy-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23333' width='400' height='300'/%3E%3C/svg%3E"
+            >
+              <template v-slot:placeholder>
+                <div class="d-flex align-center justify-center fill-height loading-skeleton">
+                  <v-progress-circular indeterminate color="primary"></v-progress-circular>
+                </div>
+              </template>
+            </v-img>
+          </div>
+          <div class="menu-card-content">
+            <div class="d-flex justify-space-between align-start mb-2">
+              <h3 class="menu-card-title">{{ item.name }}</h3>
+              <v-chip size="small" color="primary" variant="tonal">
+                {{ item.category }}
+              </v-chip>
+            </div>
+            <p class="menu-card-description">{{ item.description }}</p>
+            <div class="d-flex align-center mb-3">
+              <v-rating
+                :model-value="item.rating"
+                color="amber"
+                density="compact"
+                size="small"
+                readonly
+                half-increments
+              ></v-rating>
+              <span class="ml-2 text-grey text-caption">({{ item.rating }})</span>
+            </div>
+            <div class="d-flex justify-space-between align-center">
+              <span class="menu-card-price">\${{ item.price.toFixed(2) }}</span>
+              <v-btn
+                color="primary"
+                variant="elevated"
+                size="small"
+                rounded
+                @click="$emit('addToOrder', item)"
+              >
+                <v-icon left size="small">mdi-cart-plus</v-icon>
+                Add
+              </v-btn>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    // Offers Component
+    const OffersComponent = {
+      template: `
+        <section class="offers-section">
+          <v-container>
+            <v-row justify="center">
+              <v-col cols="12" md="10" lg="8">
+                <div class="offer-card">
+                  <v-chip color="white" variant="elevated" class="mb-4">
+                    <v-icon left>mdi-percent</v-icon>
+                    Limited Time Offer
+                  </v-chip>
+                  <h2 class="text-h3 font-weight-bold mb-4" style="font-family: 'Playfair Display', serif;">
+                    30% OFF Weekend Special
+                  </h2>
+                  <p class="text-h6 mb-6 font-weight-light">
+                    Enjoy our signature tasting menu with complimentary wine pairing
+                  </p>
+                  
+                  <div class="countdown mb-6">
+                    <div class="countdown-item">
+                      <div class="countdown-value">{{ countdown.days }}</div>
+                      <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                      <div class="countdown-value">{{ countdown.hours }}</div>
+                      <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                      <div class="countdown-value">{{ countdown.minutes }}</div>
+                      <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                      <div class="countdown-value">{{ countdown.seconds }}</div>
+                      <div class="countdown-label">Seconds</div>
+                    </div>
+                  </div>
+                  
+                  <v-btn size="x-large" color="white" variant="elevated" rounded>
+                    <v-icon left>mdi-calendar-check</v-icon>
+                    Reserve Now
+                  </v-btn>
+                </div>
+              </v-col>
+            </v-row>
+          </v-container>
+        </section>
+      `,
+      setup() {
+        const countdown = ref({
+          days: '00',
+          hours: '00',
+          minutes: '00',
+          seconds: '00'
+        });
+
+        const updateCountdown = () => {
+          const now = new Date();
+          const endOfWeek = new Date();
+          endOfWeek.setDate(now.getDate() + (7 - now.getDay()));
+          endOfWeek.setHours(23, 59, 59, 999);
+          
+          const diff = endOfWeek - now;
+          
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+          
+          countdown.value = {
+            days: String(days).padStart(2, '0'),
+            hours: String(hours).padStart(2, '0'),
+            minutes: String(minutes).padStart(2, '0'),
+            seconds: String(seconds).padStart(2, '0')
+          };
+        };
+
+        let interval;
+        onMounted(() => {
+          updateCountdown();
+          interval = setInterval(updateCountdown, 1000);
+        });
+
+        onUnmounted(() => {
+          clearInterval(interval);
+        });
+
+        return { countdown };
+      }
+    };
+
+    // Why Choose Us Component
+    const WhyChooseComponent = {
+      template: `
+        <section class="why-section">
+          <v-container>
+            <div class="text-center mb-12">
+              <h2 class="section-title">Why Choose Us</h2>
+              <p class="section-subtitle">The pillars of our excellence</p>
+            </div>
+            
+            <v-row>
+              <v-col v-for="feature in features" :key="feature.title" cols="12" sm="6" md="3">
+                <div class="why-card">
+                  <div class="why-icon">
+                    <v-icon color="white" size="32">{{ feature.icon }}</v-icon>
+                  </div>
+                  <h3 class="text-h6 font-weight-bold mb-2">{{ feature.title }}</h3>
+                  <p class="text-body-2" style="color: inherit; opacity: 0.8;">{{ feature.description }}</p>
+                </div>
+              </v-col>
+            </v-row>
+          </v-container>
+        </section>
+      `,
+      setup() {
+        const features = [
+          {
+            icon: 'mdi-chef-hat',
+            title: 'Master Chefs',
+            description: 'Award-winning culinary experts crafting every dish with passion'
+          },
+          {
+            icon: 'mdi-leaf',
+            title: 'Fresh Ingredients',
+            description: 'Locally sourced, organic produce delivered daily'
+          },
+          {
+            icon: 'mdi-truck-fast',
+            title: 'Fast Delivery',
+            description: 'Hot meals delivered to your door in 30 minutes or less'
+          },
+          {
+            icon: 'mdi-credit-card-check',
+            title: 'Easy Payment',
+            description: 'Multiple secure payment options for your convenience'
+          }
+        ];
+
+        return { features };
+      }
+    };
+
+    // Gallery Component
+    const GalleryComponent = {
+      template: `
+        <section id="gallery" class="gallery-section">
+          <v-container>
+            <div class="text-center mb-12">
+              <h2 class="section-title">Gallery</h2>
+              <p class="section-subtitle">A visual feast for your eyes</p>
+            </div>
+            
+            <v-row>
+              <v-col v-for="(image, index) in galleryImages" :key="index" cols="6" md="4" lg="3">
+                <div class="gallery-item" @click="openGallery(index)">
+                  <v-img
+                    :src="image.src"
+                    :alt="image.alt"
+                    aspect-ratio="1"
+                    cover
+                    lazy-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23222' width='400' height='400'/%3E%3C/svg%3E"
+                  ></v-img>
+                  <div class="gallery-overlay">
+                    <v-icon color="white" size="48">mdi-magnify-plus</v-icon>
+                  </div>
+                </div>
+              </v-col>
+            </v-row>
+          </v-container>
+          
+          <v-dialog v-model="galleryDialog" max-width="900">
+            <v-card color="black">
+              <v-img
+                :src="galleryImages[selectedImage]?.src"
+                max-height="80vh"
+                contain
+              ></v-img>
+              <v-card-actions class="justify-space-between">
+                <v-btn icon @click="prevImage">
+                  <v-icon>mdi-chevron-left</v-icon>
+                </v-btn>
+                <v-btn icon @click="galleryDialog = false">
+                  <v-icon>mdi-close</v-icon>
+                </v-btn>
+                <v-btn icon @click="nextImage">
+                  <v-icon>mdi-chevron-right</v-icon>
+                </v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
+        </section>
+      `,
+      setup() {
+        const galleryDialog = ref(false);
+        const selectedImage = ref(0);
+        
+        const galleryImages = [
+          { src: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600', alt: 'Dish 1' },
+          { src: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600', alt: 'Dish 2' },
+          { src: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', alt: 'Dish 3' },
+          { src: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600', alt: 'Dish 4' },
+          { src: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600', alt: 'Dish 5' },
+          { src: 'https://images.unsplash.com/photo-1482049016gy-b6a09a4d3f12?w=600', alt: 'Dish 6' },
+          { src: 'https://images.unsplash.com/photo-1484723091748-a]a5f5606a2f4?w=600', alt: 'Dish 7' },
+          { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600', alt: 'Dish 8' },
+        ];
+
+        const openGallery = (index) => {
+          selectedImage.value = index;
+          galleryDialog.value = true;
+        };
+
+        const nextImage = () => {
+          selectedImage.value = (selectedImage.value + 1) % galleryImages.length;
+        };
+
+        const prevImage = () => {
+          selectedImage.value = (selectedImage.value - 1 + galleryImages.length) % galleryImages.length;
+        };
+
+        return { galleryImages, galleryDialog, selectedImage, openGallery, nextImage, prevImage };
+      }
+    };
+
+    // Testimonials Component
+    const TestimonialsComponent = {
+      template: `
+        <section class="testimonials-section">
+          <v-container>
+            <div class="text-center mb-12">
+              <h2 class="section-title">What Our Guests Say</h2>
+              <p class="section-subtitle">Real experiences from our valued customers</p>
+            </div>
+            
+            <v-carousel
+              hide-delimiter-background
+              show-arrows="hover"
+              height="400"
+              cycle
+              interval="5000"
+            >
+              <v-carousel-item v-for="testimonial in testimonials" :key="testimonial.name">
+                <v-sheet height="100%" class="d-flex align-center justify-center" color="transparent">
+                  <v-row justify="center">
+                    <v-col cols="12" md="8" lg="6">
+                      <div class="testimonial-card">
+                        <img :src="testimonial.avatar" :alt="testimonial.name" class="testimonial-avatar">
+                        <v-rating
+                          :model-value="testimonial.rating"
+                          color="amber"
+                          density="compact"
+                          readonly
+                          class="mb-4"
+                        ></v-rating>
+                        <p class="testimonial-text">"{{ testimonial.text }}"</p>
+                        <h4 class="text-h6 font-weight-bold">{{ testimonial.name }}</h4>
+                        <p class="text-caption text-grey">{{ testimonial.role }}</p>
+                      </div>
+                    </v-col>
+                  </v-row>
+                </v-sheet>
+              </v-carousel-item>
+            </v-carousel>
+          </v-container>
+        </section>
+      `,
+      setup() {
+        const testimonials = [
+          {
+            name: 'Sarah Johnson',
+            role: 'Food Blogger',
+            avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+            rating: 5,
+            text: 'Absolutely incredible dining experience! The flavors were perfectly balanced and the presentation was stunning. This is now my go-to restaurant for special occasions.'
+          },
+          {
+            name: 'Michael Chen',
+            role: 'Business Executive',
+            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+            rating: 5,
+            text: 'Outstanding service and exquisite cuisine. The staff made us feel like royalty. The wagyu beef was the best I have ever had. Highly recommend!'
+          },
+          {
+            name: 'Emily Rodriguez',
+            role: 'Wine Enthusiast',
+            avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150',
+            rating: 5,
+            text: 'The wine pairing was phenomenal! The sommelier really knows their craft. Combined with the amazing food, this was a truly memorable evening.'
+          }
+        ];
+
+        return { testimonials };
+      }
+    };
+
+    // Contact Component
+    const ContactComponent = {
+      template: `
+        <section id="contact" class="contact-section">
+          <v-container>
+            <div class="text-center mb-12">
+              <h2 class="section-title">Contact Us</h2>
+              <p class="section-subtitle">We'd love to hear from you</p>
+            </div>
+            
+            <v-row>
+              <v-col cols="12" md="6">
+                <div class="contact-form">
+                  <v-form @submit.prevent="submitForm" v-model="formValid">
+                    <v-text-field
+                      v-model="form.name"
+                      label="Your Name"
+                      variant="outlined"
+                      :rules="[v => !!v || 'Name is required']"
+                      class="mb-4"
+                    ></v-text-field>
+                    
+                    <v-text-field
+                      v-model="form.email"
+                      label="Email Address"
+                      type="email"
+                      variant="outlined"
+                      :rules="[v => !!v || 'Email is required', v => /.+@.+\..+/.test(v) || 'Email must be valid']"
+                      class="mb-4"
+                    ></v-text-field>
+                    
+                    <v-textarea
+                      v-model="form.message"
+                      label="Your Message"
+                      variant="outlined"
+                      rows="4"
+                      :rules="[v => !!v || 'Message is required']"
+                      class="mb-4"
+                    ></v-textarea>
+                    
+                    <v-btn
+                      type="submit"
+                      color="primary"
+                      size="large"
+                      block
+                      :loading="loading"
+                      :disabled="!formValid"
+                    >
+                      <v-icon left>mdi-send</v-icon>
+                      Send Message
+                    </v-btn>
+                  </v-form>
+                  
+                  <v-alert
+                    v-if="showSuccess"
+                    type="success"
+                    class="mt-4"
+                    closable
+                    @click:close="showSuccess = false"
+                  >
+                    Thank you! Your message has been sent successfully.
+                  </v-alert>
+                </div>
+              </v-col>
+              
+              <v-col cols="12" md="6">
+                <div class="map-container">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076794379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1234567890"
+                    width="100%"
+                    height="100%"
+                    style="border:0; min-height: 400px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                  ></iframe>
+                </div>
+                
+                <v-row class="mt-6">
+                  <v-col cols="12" sm="4">
+                    <div class="text-center">
+                      <v-icon color="primary" size="32">mdi-map-marker</v-icon>
+                      <p class="mt-2 text-body-2">123 Gourmet Street<br>New York, NY 10001</p>
+                    </div>
+                  </v-col>
+                  <v-col cols="12" sm="4">
+                    <div class="text-center">
+                      <v-icon color="primary" size="32">mdi-phone</v-icon>
+                      <p class="mt-2 text-body-2">+1 (555) 123-4567</p>
+                    </div>
+                  </v-col>
+                  <v-col cols="12" sm="4">
+                    <div class="text-center">
+                      <v-icon color="primary" size="32">mdi-email</v-icon>
+                      <p class="mt-2 text-body-2">info@lacuisinerouge.com</p>
+                    </div>
+                  </v-col>
+                </v-row>
+              </v-col>
+            </v-row>
+          </v-container>
+        </section>
+      `,
+      setup() {
+        const form = ref({
+          name: '',
+          email: '',
+          message: ''
+        });
+        const formValid = ref(false);
+        const loading = ref(false);
+        const showSuccess = ref(false);
+
+        const submitForm = () => {
+          loading.value = true;
+          setTimeout(() => {
+            loading.value = false;
+            showSuccess.value = true;
+            form.value = { name: '', email: '', message: '' };
+          }, 1500);
+        };
+
+        return { form, formValid, loading, showSuccess, submitForm };
+      }
+    };
+
+    // Footer Component
+    const FooterComponent = {
+      emits: ['scrollTo'],
+      template: `
+        <footer class="footer-section">
+          <v-container>
+            <v-row>
+              <v-col cols="12" md="4" class="mb-6 mb-md-0">
+                <div class="footer-logo mb-4">
+                  <v-icon color="primary" size="28" class="mr-2">mdi-silverware-fork-knife</v-icon>
+                  La Cuisine Rouge
+                </div>
+                <p class="text-body-2 text-grey mb-4">
+                  Experience the finest culinary artistry in the heart of the city. 
+                  Where tradition meets innovation.
+                </p>
+                <div class="social-icons">
+                  <a href="#" class="social-icon"><v-icon>mdi-facebook</v-icon></a>
+                  <a href="#" class="social-icon"><v-icon>mdi-instagram</v-icon></a>
+                  <a href="#" class="social-icon"><v-icon>mdi-twitter</v-icon></a>
+                  <a href="#" class="social-icon"><v-icon>mdi-youtube</v-icon></a>
+                </div>
+              </v-col>
+              
+              <v-col cols="6" md="2">
+                <h4 class="text-h6 mb-4">Quick Links</h4>
+                <div class="footer-links">
+                  <a href="#" @click.prevent="$emit('scrollTo', 'home')">Home</a>
+                  <a href="#" @click.prevent="$emit('scrollTo', 'about')">About</a>
+                  <a href="#" @click.prevent="$emit('scrollTo', 'menu')">Menu</a>
+                  <a href="#" @click.prevent="$emit('scrollTo', 'gallery')">Gallery</a>
+                  <a href="#" @click.prevent="$emit('scrollTo', 'contact')">Contact</a>
+                </div>
+              </v-col>
+              
+              <v-col cols="6" md="3">
+                <h4 class="text-h6 mb-4">Opening Hours</h4>
+                <div class="text-body-2 text-grey">
+                  <p class="mb-2"><strong>Monday - Friday</strong><br>11:00 AM - 10:00 PM</p>
+                  <p class="mb-2"><strong>Saturday</strong><br>10:00 AM - 11:00 PM</p>
+                  <p><strong>Sunday</strong><br>10:00 AM - 9:00 PM</p>
+                </div>
+              </v-col>
+              
+              <v-col cols="12" md="3">
+                <h4 class="text-h6 mb-4">Newsletter</h4>
+                <p class="text-body-2 text-grey mb-4">Subscribe for updates and exclusive offers.</p>
+                <v-text-field
+                  v-model="newsletterEmail"
+                  placeholder="Your email"
+                  variant="outlined"
+                  density="compact"
+                  hide-details
+                  append-inner-icon="mdi-send"
+                  @click:append-inner="subscribeNewsletter"
+                ></v-text-field>
+              </v-col>
+            </v-row>
+            
+            <v-divider class="my-6" color="grey-darken-3"></v-divider>
+            
+            <div class="text-center text-body-2 text-grey">
+              <p>&copy; {{ currentYear }} La Cuisine Rouge. All Rights Reserved.</p>
+              <p class="mt-2">Crafted with <v-icon color="primary" size="small">mdi-heart</v-icon> for food lovers</p>
+            </div>
+          </v-container>
+        </footer>
+      `,
+      setup() {
+        const newsletterEmail = ref('');
+        const currentYear = new Date().getFullYear();
+
+        const subscribeNewsletter = () => {
+          alert('Thank you for subscribing!');
+          newsletterEmail.value = '';
+        };
+
+        return { newsletterEmail, currentYear, subscribeNewsletter };
+      }
+    };
+
+    // Main App
+    const app = createApp({
+      setup() {
+        const drawer = ref(false);
+        const activeSection = ref('home');
+        const selectedCategory = ref('All');
+        const searchQuery = ref('');
+        const orderSnackbar = ref(false);
+        const orderMessage = ref('');
+
+        const categories = ['All', 'Starters', 'Main Dishes', 'Burgers', 'Pizza', 'Drinks', 'Desserts'];
+
+        const menuItems = ref([
+          // Starters
+          { id: 1, name: 'Bruschetta Trio', category: 'Starters', description: 'Grilled bread topped with fresh tomatoes, basil, and mozzarella', price: 12.99, image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=400', rating: 4.5 },
+          { id: 2, name: 'French Onion Soup', category: 'Starters', description: 'Classic soup with caramelized onions and melted Gruyère cheese', price: 9.99, image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400', rating: 4.8 },
+          { id: 3, name: 'Shrimp Cocktail', category: 'Starters', description: 'Jumbo shrimp served with zesty cocktail sauce', price: 16.99, image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400', rating: 4.7 },
+          { id: 4, name: 'Caesar Salad', category: 'Starters', description: 'Crisp romaine, parmesan, croutons, house-made dressing', price: 11.99, image: 'https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=400', rating: 4.3 },
+          
+          // Main Dishes
+          { id: 5, name: 'Grilled Salmon', category: 'Main Dishes', description: 'Atlantic salmon with lemon butter sauce and seasonal vegetables', price: 28.99, image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400', rating: 4.9 },
+          { id: 6, name: 'Beef Tenderloin', category: 'Main Dishes', description: 'Prime cut with red wine reduction and truffle mashed potatoes', price: 42.99, image: 'https://images.unsplash.com/photo-1558030006-450675393462?w=400', rating: 5.0 },
+          { id: 7, name: 'Chicken Marsala', category: 'Main Dishes', description: 'Pan-seared chicken in Marsala wine sauce with mushrooms', price: 24.99, image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400', rating: 4.6 },
+          { id: 8, name: 'Lamb Chops', category: 'Main Dishes', description: 'Herb-crusted lamb with mint sauce and roasted vegetables', price: 38.99, image: 'https://images.unsplash.com/photo-1514516870000-8f1a3c5f44e7?w=400', rating: 4.8 },
+          
+          // Burgers
+          { id: 9, name: 'Classic Cheeseburger', category: 'Burgers', description: 'Angus beef, cheddar, lettuce, tomato, special sauce', price: 18.99, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400', rating: 4.7 },
+          { id: 10, name: 'Truffle Burger', category: 'Burgers', description: 'Wagyu beef, truffle aioli, brie cheese, caramelized onions', price: 26.99, image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400', rating: 4.9 },
+          { id: 11, name: 'BBQ Bacon Burger', category: 'Burgers', description: 'Smoked bacon, BBQ sauce, crispy onion rings, pepper jack', price: 21.99, image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400', rating: 4.5 },
+          
+          // Pizza
+          { id: 12, name: 'Margherita Pizza', category: 'Pizza', description: 'San Marzano tomatoes, fresh mozzarella, basil, olive oil', price: 19.99, image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400', rating: 4.6 },
+          { id: 13, name: 'Truffle Mushroom', category: 'Pizza', description: 'Wild mushrooms, truffle cream, fontina, fresh herbs', price: 24.99, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400', rating: 4.8 },
+          { id: 14, name: 'Prosciutto & Arugula', category: 'Pizza', description: 'Prosciutto di Parma, arugula, shaved parmesan, balsamic', price: 23.99, image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400', rating: 4.7 },
+          
+          // Drinks
+          { id: 15, name: 'Signature Mojito', category: 'Drinks', description: 'Fresh mint, lime, rum, sparkling water, brown sugar', price: 12.99, image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400', rating: 4.5 },
+          { id: 16, name: 'Berry Sangria', category: 'Drinks', description: 'Red wine, mixed berries, citrus, brandy', price: 11.99, image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400', rating: 4.4 },
+          { id: 17, name: 'Espresso Martini', category: 'Drinks', description: 'Vodka, espresso, coffee liqueur, vanilla', price: 14.99, image: 'https://images.unsplash.com/photo-1545438102-799c3991ffef?w=400', rating: 4.8 },
+          
+          // Desserts
+          { id: 18, name: 'Tiramisu', category: 'Desserts', description: 'Classic Italian dessert with mascarpone and espresso', price: 10.99, image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400', rating: 4.9 },
+          { id: 19, name: 'Crème Brûlée', category: 'Desserts', description: 'Vanilla custard with caramelized sugar crust', price: 9.99, image: 'https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=400', rating: 4.7 },
+          { id: 20, name: 'Chocolate Lava Cake', category: 'Desserts', description: 'Warm chocolate cake with molten center, vanilla ice cream', price: 11.99, image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=400', rating: 5.0 },
+        ]);
+
+        const filteredMenuItems = computed(() => {
+          return menuItems.value.filter(item => {
+            const matchesCategory = selectedCategory.value === 'All' || item.category === selectedCategory.value;
+            const matchesSearch = item.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+                                 item.description.toLowerCase().includes(searchQuery.value.toLowerCase());
+            return matchesCategory && matchesSearch;
+          });
+        });
+
+        const scrollToSection = (sectionId) => {
+          const element = document.getElementById(sectionId);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        };
+
+        const addToOrder = (item) => {
+          orderMessage.value = `${item.name} added to your order!`;
+          orderSnackbar.value = true;
+        };
+
+        const resetFilters = () => {
+          selectedCategory.value = 'All';
+          searchQuery.value = '';
+        };
+
+        const handleScroll = () => {
+          const sections = ['home', 'about', 'menu', 'gallery', 'contact'];
+          const scrollPosition = window.scrollY + 100;
+
+          for (const section of sections) {
+            const element = document.getElementById(section);
+            if (element) {
+              const offsetTop = element.offsetTop;
+              const offsetHeight = element.offsetHeight;
+              if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                activeSection.value = section;
+                break;
+              }
+            }
+          }
+        };
+
+        onMounted(() => {
+          window.addEventListener('scroll', handleScroll);
+        });
+
+        onUnmounted(() => {
+          window.removeEventListener('scroll', handleScroll);
+        });
+
+        return {
+          drawer,
+          activeSection,
+          selectedCategory,
+          searchQuery,
+          categories,
+          menuItems,
+          filteredMenuItems,
+          orderSnackbar,
+          orderMessage,
+          scrollToSection,
+          addToOrder,
+          resetFilters
+        };
+      }
+    });
+
+    // Register components
+    app.component('navbar-component', NavbarComponent);
+    app.component('hero-component', HeroComponent);
+    app.component('about-component', AboutComponent);
+    app.component('menu-filters-component', MenuFiltersComponent);
+    app.component('menu-card-component', MenuCardComponent);
+    app.component('offers-component', OffersComponent);
+    app.component('why-choose-component', WhyChooseComponent);
+    app.component('gallery-component', GalleryComponent);
+    app.component('testimonials-component', TestimonialsComponent);
+    app.component('contact-component', ContactComponent);
+    app.component('footer-component', FooterComponent);
+
+    app.use(vuetify);
+    app.mount('#app');
+  </script>
+</body>
+</html>
